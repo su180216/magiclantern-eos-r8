@@ -2,13 +2,16 @@
 
 先读 [README.md](README.md) 的风险说明。**仅适用于 Canon EOS R8 + 固件 1.6.0**；1.5.0 或其他机型、其他固件请勿使用。
 
+> 把项目网址发给 AI 安装：请让 AI 先读取 [AI_INSTALL.md](AI_INSTALL.md) 和 [install-manifest.json](install-manifest.json)，按 AI 安装手册执行；本文件面向人工操作。
+
 ## 需要准备
 
-- Canon EOS R8，机身固件 **1.6.0**。
+- Canon EOS R8，机身固件 **1.6.0**（在相机菜单中确认固件版本，不是 1.6.0 立即停止）。
 - 一张备用 SD 卡，建议先在相机内格式化（大于 32GB 的卡会被格式化为 exFAT）。
 - Windows 电脑 + 读卡器（推荐）；macOS 可使用工具包内的实验脚本（未在 Mac 真机验证）；Linux 可用于写卡标记。
-- 发行包：`magiclantern-r8-1.6.0-v0.1.0.zip`。
-- 准备工具包：`R8-ML-Prep-Tools-v0.1.0.zip`。
+- 发行包：`magiclantern-r8-1.6.0-v0.1.0.zip`（<https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip>）。
+- 准备工具包：`R8-ML-Prep-Tools-v0.1.0.zip`（<https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip>）。
+- 校验值见 [SHA256SUMS.txt](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt) 与 [RELEASE_NOTES_v0.1.0.md](RELEASE_NOTES_v0.1.0.md)。
 
 > 安装分两步：先一次性开启机身 **BootDisk / Bootflag**，再制作带启动标记的魔灯卡。Bootflag 开启后会保留在机身；只插普通卡不会启动魔灯。
 
@@ -32,11 +35,11 @@
    - `BEEP72.WAV`
    - `ML/`（内含 `MODULES/`、`SETTINGS/`、`ZH/`、`LUT/` 等）
 3. 写入卡启动标记 `EOS_DEVELOP` + `BOOTDISK`：
-   - **Windows（exFAT，推荐）**：以管理员身份打开命令提示符，进入工具目录后执行：
+   - **Windows（exFAT，推荐）**：以管理员身份打开命令提示符，进入解压后的 `R8-ML-Prep-Tools-v0.1.0\tools\windows` 目录后执行：
      ```
      python write_exfat_boot_flags.py H C:\ml_backup
      ```
-     把 `H` 换成 SD 卡盘符；`C:\ml_backup` 是保存引导扇区备份的目录。
+     把 `H` 换成 SD 卡盘符；`C:\ml_backup` 是保存引导扇区备份的目录。脚本需要 Python 3（仅写卡标记需要；`bootflag16.exe` 为独立程序）。
    - **Windows（FAT32，32GB 及以下卡）**：
      ```
      python write_boot_flags.py H C:\ml_backup
@@ -56,11 +59,12 @@
 4. Windows 写 exFAT 标记时脚本会锁卷并卸载；macOS 需先手动卸载整卡并传入分区切片。完成后再检查一遍卡上 `AUTOEXEC.BIN` 和 `ML/` 是否完整，若丢失则重新解压一次。
 5. 使用“安全删除硬件”弹出 SD 卡，等待系统确认后再拔出。
 
-## 第 3 步：首次启动
+## 第 3 步：首次启动与核对
 
 1. 相机**关机**状态下插入魔灯卡。
 2. 开机；魔灯自动加载，相机其他功能保持原厂行为。
 3. 按相机背面的 **垃圾桶（删除）键** 打开魔灯菜单。首次进入后可正常关机，设置会写入 `ML/SETTINGS/magic.cfg`。
+4. 核对：重新把卡插入读卡器时，应能看到 `ML/LOGS/MODULES.LOG` 与 `ML/SETTINGS/magic.cfg`；`ML/LOGS/MODULES.LOG` 中应列出已加载模块。
 
 ## 更新版本
 
@@ -74,6 +78,7 @@
 - 关机、取出魔灯卡，再开机即可正常使用相机。
 - 不建议直接删除带有 `BOOTDISK` 标记卡上的 `AUTOEXEC.BIN`：已开启 Bootflag 的相机遇到带启动标记但没有 `AUTOEXEC.BIN` 的卡可能停在开机阶段。若要彻底去掉启动标记，请用写卡工具清除标记（或重新在相机内格式化该卡）。
 - **相机内格式化会清除 SD 卡 exFAT VBR 上的启动标记**，格式化后需要重新执行第 2 步写标记。
+- 本项目没有在 R8 上验证关闭机身内部 Bootflag 的方式；不要照搬 R62 的 `DisableBootDisk` 地址或脚本。
 
 ## 故障排查
 

@@ -1,0 +1,119 @@
+{
+  "schema": "r8-ml-ai-install/v1",
+  "project_url": "https://github.com/su180216/magiclantern-eos-r8",
+  "release_url": "https://github.com/su180216/magiclantern-eos-r8/releases/tag/v0.1.0",
+  "release_api_url": "https://api.github.com/repos/su180216/magiclantern-eos-r8/releases/tags/v0.1.0",
+  "version": "v0.1.0",
+  "status": "experimental-test",
+  "supported": {
+    "camera": "Canon EOS R8",
+    "firmware": "1.6.0",
+    "firmware_string": "3-1.6.0"
+  },
+  "not_supported": [
+    "Canon EOS R8 firmware 1.5.0",
+    "other EOS R models",
+    "other firmware versions"
+  ],
+  "assets": {
+    "card_package": {
+      "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip",
+      "filename": "magiclantern-r8-1.6.0-v0.1.0.zip",
+      "size": 5838892,
+      "sha256": "d544ece9e720c7f333dd636681c9511eb99b8c3b1c2c35c5e557aa69531083a3"
+    },
+    "prep_tools": {
+      "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip",
+      "filename": "R8-ML-Prep-Tools-v0.1.0.zip",
+      "size": 50175,
+      "sha256": "3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0"
+    },
+    "card_checksums": {
+      "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt",
+      "filename": "SHA256SUMS.txt",
+      "sha256": "920fbffce2de9cc9cdaab8e5b1e96141b4d1b129f542fffd0ed21bd2a0d6be8c",
+      "entries": 84,
+      "scope": "card package files only"
+    }
+  },
+  "docs": {
+    "ai_install": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/AI_INSTALL.md",
+    "human_install": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/INSTALL.md",
+    "unlock_details": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/UNLOCK_DETAILS.md",
+    "release_notes": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/RELEASE_NOTES_v0.1.0.md",
+    "readme": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/README.md"
+  },
+  "card_root_expected": [
+    "AUTOEXEC.BIN",
+    "BEEP71.WAV",
+    "BEEP72.WAV",
+    "ML/"
+  ],
+  "card_package": {
+    "files": 84,
+    "enabled_modules": [
+      "audiose",
+      "d10_709",
+      "filmlut",
+      "fspost",
+      "gyrolite",
+      "hdmidual",
+      "heatbyp",
+      "histkeep",
+      "lowbr4k",
+      "lvlut",
+      "mlv_lite",
+      "ogate",
+      "ogqpmax",
+      "recbeep",
+      "temphud",
+      "xpan_mmu",
+      "zzsort"
+    ],
+    "excluded": [
+      "personal cfg/logs/media",
+      "debug module fyprobe",
+      "ROM dump",
+      "Canon firmware"
+    ]
+  },
+  "open_gate": {
+    "resolution": "3840x2560",
+    "aspect": "3:2",
+    "fps_options": ["24p", "25p", "30p", "50p"],
+    "has_60p": false,
+    "incompatible_with": ["RAW video (mlv_lite)", "Native Aspect (MMU) / XPan (xpan_mmu)"],
+    "known_issues": [
+      "autofocus slower than stock and may hunt",
+      "10-bit stripes mitigated by ogqpmax",
+      "no HEIF while Open Gate is on"
+    ]
+  },
+  "unlock": {
+    "requires_camera_without_card": true,
+    "requires_usb_connection": true,
+    "usb_vid_pid": "04A9:330C",
+    "windows_tool": "tools/windows/bootflag16.exe",
+    "windows_status": "verified_on_physical_R8_1.6.0",
+    "success_marker": "RESULT: UNLOCK+EnableBootDisk WORKS on this firmware",
+    "macos_tool": "tools/macos/bootflag_r8_mac.py",
+    "macos_status": "experimental_unverified_on_physical_Mac",
+    "payload_docs": "UNLOCK_DETAILS.md"
+  },
+  "card_flags": {
+    "required": ["EOS_DEVELOP", "BOOTDISK"],
+    "windows_exfat_script": "tools/windows/write_exfat_boot_flags.py",
+    "windows_fat32_script": "tools/windows/write_boot_flags.py",
+    "linux_script": "tools/linux/edit_card_flags.py",
+    "macos_script": "tools/macos/edit_card_flags_mac.py",
+    "macos_status": "experimental_unverified_on_physical_Mac"
+  },
+  "runbook": "AI_INSTALL.md",
+  "human_guide": "INSTALL.md",
+  "unlock_details": "UNLOCK_DETAILS.md",
+  "safety": {
+    "do_not_auto_format_user_card": true,
+    "do_not_upload_sensitive_data": true,
+    "stop_on_any_failed_check": true
+  }
+}
