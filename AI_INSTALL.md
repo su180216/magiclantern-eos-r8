@@ -36,15 +36,15 @@
 
 1. 卡侧运行包：  
    <https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip>
-   - 大小：5,838,892 B
-   - SHA256：`d544ece9e720c7f333dd636681c9511eb99b8c3b1c2c35c5e557aa69531083a3`
+   - 大小：5,888,066 B
+   - SHA256：`90a0e455d981fbbe2df82602057d717181567be165fbf97f67adfddc4f5a6fd2`
 2. 准备工具包：  
    <https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip>
    - 大小：50,175 B
    - SHA256：`3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
 3. 卡侧文件校验清单：  
    <https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt>
-   - SHA256：`920fbffce2de9cc9cdaab8e5b1e96141b4d1b129f542fffd0ed21bd2a0d6be8c`
+   - SHA256：`b56a204f93d8296442c5c8f9c624b389b7977da06d454e45121d8a545bfedbc5`
 
 如果直链失效，可调用 Release API 读取 `assets[].browser_download_url` 和 `assets[].digest`，按文件名选择上述三个文件。
 
@@ -238,12 +238,13 @@ sync
    - `ML/SETTINGS/magic.cfg`
    - `ML/LOGS/`
    - `ML/LOGS/MODULES.LOG`（其中应列出已加载模块）
+   - 确认 `ML/MODULES/LOADING.LCK` **不存在**（本修订版已彻底移除该锁文件机制，正常或异常关机都不会生成）
 4. 可让用户进入魔灯菜单检查 `Open Gate` 的帧率选项：应为 **24p / 25p / 30p / 50p**，**没有 60p**。
 5. 若开机卡住/黑屏：关机、拔卡后再开机应恢复原厂；然后回到第 4 步检查文件与启动标记，不要反复盲目插卡。
 
 ## 6. 更新、回滚与清理
 
-- 更新：先备份卡上 `ML/SETTINGS/`，用新版 zip 的 `AUTOEXEC.BIN` 与 `ML/` 覆盖，保留用户自己的 `ML/SETTINGS/*.cfg`。
+- 更新：先备份卡上 `ML/SETTINGS/`，用新版 zip 的 `AUTOEXEC.BIN` 与 `ML/` 覆盖，保留用户自己的 `ML/SETTINGS/*.cfg`；同时更新 `ML/R8_160.sym` 与 `ML/MODULES/R8_160.sym`，并删除旧版可能残留的 `ML/MODULES/LOADING.LCK`。
 - 回滚：关机取出魔灯卡，再开机即可正常使用相机。
 - 不要直接删除带 `BOOTDISK` 标记卡上的 `AUTOEXEC.BIN`：已开 Bootflag 的相机会可能停在开机阶段。要清除卡标记，可在相机内格式化该卡（会清除卡上 `EOS_DEVELOP`/`BOOTDISK` 标记，但不会清除机身内部 Bootflag），或用写卡工具还原备份。
 - 相机内格式化后，若还要用魔灯卡，必须重新解压发行包并重新写卡标记。

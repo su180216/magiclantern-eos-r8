@@ -4,9 +4,15 @@
 
 **实验性 / Pre-release：** 仅在一台 EOS R8 1.6.0 上迭代验证；可能卡死、报错或造成 SD 卡数据损坏，请使用备用卡并备份素材。不要用于 R8 1.5.0 或其他机型/固件。
 
+## 2027-01-01 修订（重要）
+
+- **彻底移除 `ML/MODULES/LOADING.LCK` 启动锁文件机制**：R8 核心不再创建、检查或依赖该文件，加载失败/关机路径也不再处理该锁文件。无论上次是否正常关机，开机都会正常加载模块，不再出现 “Camera was not shut down cleanly. Skipping module loading.”。
+- 代价：不再自动跳过疑似崩溃的模块。如果某个模块导致开机卡住、黑屏或反复报错，请关机取出 SD 卡，在电脑上删除 `ML/MODULES/<该模块>.mo`（以及 `ML/SETTINGS/<该模块>.en`）后再试。
+- 旧版用户：请用本修订包覆盖 `AUTOEXEC.BIN`、`ML/R8_160.sym`、`ML/MODULES/R8_160.sym`；卡上残留的 `ML/MODULES/LOADING.LCK` 可直接删除，新版不会再生成。
+
 ## 本版内容
 
-- 核心 `AUTOEXEC.BIN`（v49 测试版；魔灯引导器，不是相机固件；暖银细线菜单、双栏滚动菜单、中文显示）。
+- 核心 `AUTOEXEC.BIN`（v49 修订版；已移除 `LOADING.LCK` 启动锁文件机制；魔灯引导器，不是相机固件；暖银细线菜单、双栏滚动菜单、中文显示）。
 - 默认启用 17 个模块：`audiose`、`d10_709`、`filmlut`、`fspost`、`gyrolite`、`hdmidual`、`heatbyp`、`histkeep`、`lowbr4k`、`lvlut`、`mlv_lite`、`ogate`、`ogqpmax`、`recbeep`、`temphud`、`xpan_mmu`、`zzsort`。
 - 中文界面资源 `ML/ZH/FONT.BIN`、`ML/ZH/I18N.BIN`。
 - LUT 目录（`ML/LUT/`、`ML/LUT_LOG/` 5 个 Canon CL3 `.cube`、`ML/LUT_PHOTO/` 10 个 Fuji `.cube`）、9 个画面遮幅位图、字体文件、`ML/SOUNDS/MAMBO.WAV` 与录像提示音 `BEEP71.WAV` / `BEEP72.WAV`。
@@ -49,14 +55,14 @@ AI 安装请读仓库 `AI_INSTALL.md`（把项目网址发给 AI 即可）；人
 
 ## 校验值
 
-- `magiclantern-r8-1.6.0-v0.1.0.zip`（5,838,892 B）  
-  `SHA256: d544ece9e720c7f333dd636681c9511eb99b8c3b1c2c35c5e557aa69531083a3`
+- `magiclantern-r8-1.6.0-v0.1.0.zip`（5,888,066 B）  
+  `SHA256: 90a0e455d981fbbe2df82602057d717181567be165fbf97f67adfddc4f5a6fd2`
 - `R8-ML-Prep-Tools-v0.1.0.zip`（50,175 B）  
   `SHA256: 3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
-- `AUTOEXEC.BIN`（353,728 B）  
-  `SHA256: 1b35bfaca24386215a1cff06e1d1081f9a236e8a615896866fbb7b8e1f822ca2`
-- `ML/R8_160.sym`  
-  `SHA256: a9c53dad0ca928b45dccf58776f6582e85a88f83b8e2b56dee15c72a59984d99`
+- `AUTOEXEC.BIN`（353,408 B）  
+  `SHA256: b88235fc384b1b5f87b9c8c08b3b2587cbddf97551d93f20bd882490c31a00f3`
+- `ML/R8_160.sym`（`ML/MODULES/R8_160.sym` 同内容）  
+  `SHA256: 7b095b72d575866d4b154274d738a7fad46207453ded9573d55fbd556224c3b3`
 - `ML/MODULES/zzsort.mo`  
   `SHA256: 9c48ee86f86c7ea1e37ba6194897ba735b22407d7baaf56b2613e1847b744b3e`
 - `ML/ZH/I18N.BIN`  

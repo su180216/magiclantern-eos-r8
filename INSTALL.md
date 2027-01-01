@@ -72,6 +72,7 @@
 2. 将新版 zip 中的 `AUTOEXEC.BIN` 和 `ML/` 覆盖到卡根目录；保留自己的 `ML/SETTINGS/*.cfg`。
 3. 发行包只包含干净的模块启用标记（`*.en`），不包含个人 `.cfg`、日志或媒体文件。
 4. 更新核心后请同时更新 `ML/R8_160.sym` 与 `ML/MODULES/R8_160.sym`（发行包已配对）。
+5. 本修订版已彻底移除 `ML/MODULES/LOADING.LCK` 启动锁文件机制：开机始终加载模块，卡上旧版残留的 `ML/MODULES/LOADING.LCK` 可直接删除，新版不会再创建。若某个模块导致开机异常，请关机取卡，在电脑上删除对应的 `ML/MODULES/<模块>.mo` 与其 `.en` 标记。
 
 ## 回滚 / 恢复正常
 
@@ -84,7 +85,7 @@
 
 - **开机卡住 / 黑屏**：关机拔卡再开机；检查卡上 `AUTOEXEC.BIN` 是否为 R8 1.6.0 版本、`ML/` 是否完整、启动标记是否写入正确。
 - **进不去魔灯菜单**：确认 Bootflag 已开启、卡已写入 `EOS_DEVELOP` + `BOOTDISK`、`AUTOEXEC.BIN` 在卡根目录；按垃圾桶键。
-- **模块没加载**：查看 `ML/LOGS/MODULES.LOG`；确认 `ML/SETTINGS/<模块名>.en` 存在，且 `R8_160.sym` 与 `AUTOEXEC.BIN` 为同一版发行包配对文件。
+- **模块没加载**：先确认已更新到移除 `LOADING.LCK` 机制的新版核心（旧版正常关机也可能残留 `ML/MODULES/LOADING.LCK`，删除后重启即可）；再查看 `ML/LOGS/MODULES.LOG`，确认 `ML/SETTINGS/<模块名>.en` 存在，且两份 `R8_160.sym` 与 `AUTOEXEC.BIN` 为同一版发行包配对文件。
 - **菜单显示问号 / 缺字**：确认 `ML/ZH/FONT.BIN` 与 `ML/ZH/I18N.BIN` 均存在且未被旧版覆盖。
 - **格式化后无法启动**：重新写启动标记；这是正常现象。
 - **提交问题时**：附上 `ML/LOGS/` 相关日志、复现步骤、卡文件系统与版本号；**不要上传 ROM、固件文件、照片、视频或卡镜像**。

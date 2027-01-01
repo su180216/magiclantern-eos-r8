@@ -19,8 +19,8 @@ AI 需要先确认相机是 **EOS R8 且固件为 1.6.0**；无法确认或不�
 
 Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v0.1.0>
 
-- [`magiclantern-r8-1.6.0-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip)：卡侧运行包（5,838,892 B，解压到 SD 卡根目录）。  
-  SHA256：`d544ece9e720c7f333dd636681c9511eb99b8c3b1c2c35c5e557aa69531083a3`
+- [`magiclantern-r8-1.6.0-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip)：卡侧运行包（5,888,066 B，解压到 SD 卡根目录）。  
+  SHA256：`90a0e455d981fbbe2df82602057d717181567be165fbf97f67adfddc4f5a6fd2`
 - [`R8-ML-Prep-Tools-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip)：Windows 启动解锁工具（实机验证）、macOS 实验解锁/写卡脚本、Windows/Linux 写卡启动标记脚本及源码（50,175 B）。  
   SHA256：`3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
 - [`SHA256SUMS.txt`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt)：卡侧运行包内 84 个文件的 SHA256 校验值（不包含本说明文档）。
@@ -28,7 +28,7 @@ Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v
 
 ## 本包包含什么
 
-- 核心 `AUTOEXEC.BIN`（v49 测试版；`AUTOEXEC.BIN` 是魔灯引导器，**不是相机固件**）。
+- 核心 `AUTOEXEC.BIN`（v49 修订版：已彻底移除 `ML/MODULES/LOADING.LCK` 启动锁文件机制；`AUTOEXEC.BIN` 是魔灯引导器，**不是相机固件**）。
 - 公开发行包默认启用 **17 个模块**：`audiose`、`d10_709`、`filmlut`、`fspost`、`gyrolite`、`hdmidual`、`heatbyp`、`histkeep`、`lowbr4k`、`lvlut`、`mlv_lite`、`ogate`、`ogqpmax`、`recbeep`、`temphud`、`xpan_mmu`、`zzsort`。
 - 中文界面资源 `ML/ZH/FONT.BIN`、`ML/ZH/I18N.BIN`；画面遮幅位图、字体、LUT 目录、`ML/SOUNDS/MAMBO.WAV` 与录像提示音 `BEEP71.WAV` / `BEEP72.WAV`。
 - 干净的 `ML/SETTINGS/*.en` 模块启用标记；**不包含**个人 `.cfg`、日志、照片/视频、ROM dump 或机身固件。
@@ -64,6 +64,7 @@ Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v
 - Open Gate 与 RAW 录像、原生画幅（XPan）互斥；Open Gate 开启时不要使用 HEIF。
 - RAW 录像在 50p/60p 下会被拒绝并提示改用 24/25/30p（这是 `mlv_lite` 的限制，与 Open Gate 无关）。
 - `heatbyp` 会隐藏真实过热保护；`audiose` 的 WAV 必须是 24 kHz / 16-bit / 单声道。
+- **已移除启动锁文件**：R8 核心不再创建或检查 `ML/MODULES/LOADING.LCK`，无论上次是否正常关机，开机都会加载模块，不再出现 “Camera was not shut down cleanly. Skipping module loading.”。代价是不再自动跳过故障模块：若某个模块导致开机卡住/黑屏，请在电脑上删除 `ML/MODULES/<模块>.mo` 及其 `.en` 启用标记。旧版残留的 `LOADING.LCK` 可手动删除，新版不会生成。
 - macOS 解锁与写卡脚本仅做了离线自检，**未在 Mac + R8 真机验证**；实机验证路径仍是 Windows `bootflag16.exe`。
 - 仅在一台 EOS R8 1.6.0 上迭代验证；长期稳定性、所有 SD 卡型号/容量、所有功能组合与其他固件/机型均未完整验证。
 
@@ -77,7 +78,7 @@ Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v
 4. 用写卡启动标记脚本写入 `EOS_DEVELOP` + `BOOTDISK` 标记（exFAT 用 `write_exfat_boot_flags.py`，FAT32 用 `write_boot_flags.py`），安全弹出。
 5. 插卡开机，按相机 **垃圾桶（删除）键** 打开魔灯菜单。
 
-更新时用新版 `AUTOEXEC.BIN` 与 `ML/` 覆盖，保留自己卡上的 `ML/SETTINGS/*.cfg`。本发行包只带干净的 `.en` 启用标记，不包含个人配置、日志或媒体文件。
+更新时用新版 `AUTOEXEC.BIN` 与 `ML/` 覆盖，保留自己卡上的 `ML/SETTINGS/*.cfg`。从旧版更新请同时覆盖 `ML/R8_160.sym` 与 `ML/MODULES/R8_160.sym`，并删除卡上残留的 `ML/MODULES/LOADING.LCK`。本发行包只带干净的 `.en` 启用标记，不包含个人配置、日志或媒体文件。
 
 ## 从源码构建
 
