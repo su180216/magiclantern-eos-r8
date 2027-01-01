@@ -19,8 +19,8 @@
     "card_package": {
       "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip",
       "filename": "magiclantern-r8-1.6.0-v0.1.0.zip",
-      "size": 5888066,
-      "sha256": "90a0e455d981fbbe2df82602057d717181567be165fbf97f67adfddc4f5a6fd2"
+      "size": 5851278,
+      "sha256": "39c15bbcb7c0dd741bed86e0c8d34b2ad7bc34f4802ad19d876d71cfc6fc739e"
     },
     "prep_tools": {
       "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip",
@@ -31,7 +31,7 @@
     "card_checksums": {
       "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt",
       "filename": "SHA256SUMS.txt",
-      "sha256": "b56a204f93d8296442c5c8f9c624b389b7977da06d454e45121d8a545bfedbc5",
+      "sha256": "e4495248180ab09cfad299596c442f1f676e52d5192b9eb24b48506c42aba84e",
       "entries": 84,
       "scope": "card package files only"
     }

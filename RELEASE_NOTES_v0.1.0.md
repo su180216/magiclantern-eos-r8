@@ -10,6 +10,13 @@
 - 代价：不再自动跳过疑似崩溃的模块。如果某个模块导致开机卡住、黑屏或反复报错，请关机取出 SD 卡，在电脑上删除 `ML/MODULES/<该模块>.mo`（以及 `ML/SETTINGS/<该模块>.en`）后再试。
 - 旧版用户：请用本修订包覆盖 `AUTOEXEC.BIN`、`ML/R8_160.sym`、`ML/MODULES/R8_160.sym`；卡上残留的 `ML/MODULES/LOADING.LCK` 可直接删除，新版不会再生成。
 
+## 2027-01-01 RAW / CRM 与菜单修订（补充）
+
+- `mlv_lite.mo` 改为 CRM-only 两级菜单：Movie 顶层只有 `RAW`（总开关）与 `RAW 设置`；`RAW 设置` 内只有 `CRM 设置`、`RAW 录制设置`、`H.264 代理`、`内存`、`RAW 调试`，不再暴露 MLV/CRX/数据格式选项。
+- 修复 30p 4K 全宽 RAW（4016×2256 12-bit CRM）打开或录制时报 Err70/无法启动：4K 全宽补丁改为开机模块初始化阶段一次完成，RAW 关闭且处于短片实时取景时自动关闭 Canon 待机低分辨率；RAW 调试里的 `Standby low res` 菜单改为同步并回读 Canon 实际状态；就绪前会提示真实原因而不是反复要求重启相机。
+- 修复中文 `RAW 设置` 未命中 `zzsort` 规则而被排到菜单最下方的问题，恢复 `RAW 设置` 紧跟在 `RAW` 下方。
+- 更新时请覆盖 `ML/MODULES/mlv_lite.mo` 与 `ML/MODULES/zzsort.mo`（或解压整包覆盖）；本次不改变核心 `AUTOEXEC.BIN`、其他模块和用户 `ML/SETTINGS/*.cfg`。
+
 ## 本版内容
 
 - 核心 `AUTOEXEC.BIN`（v49 修订版；已移除 `LOADING.LCK` 启动锁文件机制；魔灯引导器，不是相机固件；暖银细线菜单、双栏滚动菜单、中文显示）。
@@ -31,7 +38,7 @@
 - **画面遮幅（核心）**：`ML/CROPMKS` 9 个比例位图（1.85:1、1:1、2.35:1、2:1、2:3、3:4、4:3、4:5、9:16）；仅预览不写入视频；画在魔灯自有层，不挤压画面、不画细线。
 - **监看与菜单**：佳能电影机风格直方图/波形图/矢量示波器（大小与位置预设）；`histkeep` 在先用 INFO 打开原厂直方图后于录像时保持显示（标准/强力）；双栏滚动菜单、暖银配色细线图标、最外层开关状态统一为 `开` / `关`、菜单顺序整理（`zzsort`）、无逐帧菜单动画。
 - **音频**：`audiose` 扫描 `ML/SOUNDS/` 实际 WAV（24 kHz/16-bit/单声道），支持开机音/快门音/半按快门音，空目录或扫描失败会提示；`recbeep` 用 `BEEP71.WAV` / `BEEP72.WAV` 播放录像开始/结束 Sony 原厂提示音（仅视频，不改照片快门声，开头可能有少量提示音入轨）。
-- **RAW/CRM（`mlv_lite`）**：支持 MLV、CRX 及 12-bit CRM（`.CRM`）输出；**50p/60p 下 RAW 会被拒绝**并提示改用 24/25/30p（这是 RAW 模块限制，与 Open Gate 无关）。
+- **RAW/CRM（`mlv_lite`）**：仅 12-bit CRM（`.CRM`）输出，Movie 顶层只保留 `RAW` 与 `RAW 设置`（CRM-only 两级菜单）；**30p 4K 全宽 4016×2256 已修复可打开并录制**，待机低分辨率会自动关闭并同步实际状态；**50p/60p 下 RAW 会被拒绝**并提示改用 24/25/30p（这是 RAW 模块限制，与 Open Gate 无关）。
 - **其他辅助**：`lowbr4k` 4K 低码率（仅对原本 ≥50 Mbps 码流生效，15–60 Mbps 目标或比例缩放，设置重启保持）；`temphud` 温度常显；`heatbyp` 过热绕过（会隐藏真实过热保护，慎用）；`hdmidual` HDMI 双屏同录放行；`gyrolite` Gyroflow `.gcsv` 侧车记录；`zzsort` 菜单排序。
 
 ## 安装
@@ -55,8 +62,8 @@ AI 安装请读仓库 `AI_INSTALL.md`（把项目网址发给 AI 即可）；人
 
 ## 校验值
 
-- `magiclantern-r8-1.6.0-v0.1.0.zip`（5,888,066 B）  
-  `SHA256: 90a0e455d981fbbe2df82602057d717181567be165fbf97f67adfddc4f5a6fd2`
+- `magiclantern-r8-1.6.0-v0.1.0.zip`（5,851,278 B）  
+  `SHA256: 39c15bbcb7c0dd741bed86e0c8d34b2ad7bc34f4802ad19d876d71cfc6fc739e`
 - `R8-ML-Prep-Tools-v0.1.0.zip`（50,175 B）  
   `SHA256: 3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
 - `AUTOEXEC.BIN`（353,408 B）  
@@ -64,7 +71,9 @@ AI 安装请读仓库 `AI_INSTALL.md`（把项目网址发给 AI 即可）；人
 - `ML/R8_160.sym`（`ML/MODULES/R8_160.sym` 同内容）  
   `SHA256: 7b095b72d575866d4b154274d738a7fad46207453ded9573d55fbd556224c3b3`
 - `ML/MODULES/zzsort.mo`  
-  `SHA256: 9c48ee86f86c7ea1e37ba6194897ba735b22407d7baaf56b2613e1847b744b3e`
+  `SHA256: 4dd91b62dbd6dc10fb1ce3391014a289e7384ec9b1f5dff72cb23dfa92de0dcf`
+- `ML/MODULES/mlv_lite.mo`  
+  `SHA256: 48c8c843607effb61fceddf8e4e7f9e401d51d789140f876e43048d3f91effb6`
 - `ML/ZH/I18N.BIN`  
   `SHA256: 4549860820b6506c580b3a80fe207ada19727e0c464ab2e33facf0f86560bc2e`
 

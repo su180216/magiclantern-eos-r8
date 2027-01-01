@@ -19,8 +19,8 @@ AI 需要先确认相机是 **EOS R8 且固件为 1.6.0**；无法确认或不�
 
 Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v0.1.0>
 
-- [`magiclantern-r8-1.6.0-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip)：卡侧运行包（5,888,066 B，解压到 SD 卡根目录）。  
-  SHA256：`90a0e455d981fbbe2df82602057d717181567be165fbf97f67adfddc4f5a6fd2`
+- [`magiclantern-r8-1.6.0-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip)：卡侧运行包（5,851,278 B，解压到 SD 卡根目录）。  
+  SHA256：`39c15bbcb7c0dd741bed86e0c8d34b2ad7bc34f4802ad19d876d71cfc6fc739e`
 - [`R8-ML-Prep-Tools-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip)：Windows 启动解锁工具（实机验证）、macOS 实验解锁/写卡脚本、Windows/Linux 写卡启动标记脚本及源码（50,175 B）。  
   SHA256：`3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
 - [`SHA256SUMS.txt`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt)：卡侧运行包内 84 个文件的 SHA256 校验值（不包含本说明文档）。
@@ -47,7 +47,7 @@ Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v
 | 原生画幅（MMU）/ XPan（`xpan_mmu`） | 菜单名 `原生画幅（MMU）`；仅在 16:9 模式下使用，支持 65:24 XPan、2.39:1、2.35:1、2.00:1、1.85:1、3:1，输出已裁切的静态照片 JPG；与 Open Gate 互斥。 |
 | 画面遮幅（核心） | `ML/CROPMKS` 提供 9 个比例位图（1.85:1、1:1、2.35:1、2:1、2:3、3:4、4:3、4:5、9:16）；仅预览、不写入视频；画在魔灯自有层，不挤压画面、不画细线。 |
 | 监看图表与原厂直方图保持 | 佳能电影机风格直方图、波形图、矢量示波器叠加显示，支持大小与位置预设；`histkeep`（`原厂直方图保持`）需先用 INFO 打开 Canon 原厂直方图，录像时保持显示（标准 / 强力）。 |
-| RAW / CRM 录像（`mlv_lite`） | 支持 MLV、CRX 及 12-bit CRM（`.CRM` Cinema RAW Light）输出；**50p/60p 下拒绝 RAW**并提示改用 24/25/30p；与 Open Gate 互斥。 |
+| RAW / CRM 录像（`mlv_lite`） | 仅 12-bit CRM（`.CRM` Cinema RAW Light）输出，Movie 顶层只保留 `RAW` 与 `RAW 设置`，内部为 CRM-only 两级菜单；**30p 4K 全宽 4016×2256 已修复可开可录**（需 Canon 4K 24/25/30p、无裁切，待机低分辨率会自动关闭）；**50p/60p 下拒绝 RAW**并提示改用 24/25/30p；与 Open Gate 互斥。 |
 | 4K 低码率（`lowbr4k`） | 仅对原本 ≥50 Mbps 的 4K 码流生效；可设目标码率（15/20/25/30/40/50/60 Mbps）或按比例缩放；开关与设置重启保持，可立即恢复原厂码率。 |
 | 自定义音效（`audiose`） | 扫描 `ML/SOUNDS/` 下实际存在的 WAV（必须 24 kHz / 16-bit / 单声道），支持开机音、快门音、半按快门音的选择与替换；空目录或扫描失败会给出提示，不兜底成固定音效。 |
 | 录像提示音（`recbeep`） | 录像开始/结束播放两个不同的 Sony 原厂提示音（`BEEP71.WAV` / `BEEP72.WAV`），仅作用于视频录制，不修改照片快门声；开头可能有少量提示音录入音轨。 |
@@ -78,7 +78,7 @@ Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v
 4. 用写卡启动标记脚本写入 `EOS_DEVELOP` + `BOOTDISK` 标记（exFAT 用 `write_exfat_boot_flags.py`，FAT32 用 `write_boot_flags.py`），安全弹出。
 5. 插卡开机，按相机 **垃圾桶（删除）键** 打开魔灯菜单。
 
-更新时用新版 `AUTOEXEC.BIN` 与 `ML/` 覆盖，保留自己卡上的 `ML/SETTINGS/*.cfg`。从旧版更新请同时覆盖 `ML/R8_160.sym` 与 `ML/MODULES/R8_160.sym`，并删除卡上残留的 `ML/MODULES/LOADING.LCK`。本发行包只带干净的 `.en` 启用标记，不包含个人配置、日志或媒体文件。
+更新时用新版 `AUTOEXEC.BIN` 与 `ML/` 覆盖，保留自己卡上的 `ML/SETTINGS/*.cfg`。从旧版更新请同时覆盖 `ML/R8_160.sym` 与 `ML/MODULES/R8_160.sym`，并删除卡上残留的 `ML/MODULES/LOADING.LCK`。本发行包只带干净的 `.en` 启用标记，不包含个人配置、日志或媒体文件。 本次 RAW 修订请同时覆盖 `ML/MODULES/mlv_lite.mo` 与 `ML/MODULES/zzsort.mo`（或整包覆盖）。
 
 ## 从源码构建
 
