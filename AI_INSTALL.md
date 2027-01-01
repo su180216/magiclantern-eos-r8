@@ -1,5 +1,11 @@
 # AI 安装手册（Canon EOS R8 固件 1.6.0）
 
+> **⚠️ 给 AI 与机主的解锁风险警告（执行第 3 步前必须阅读并确认）**
+>
+> 第 3 步的 USB PTP 解锁会**持久修改机身内部的 Bootflag / BootDisk 状态（写入 NVRAM）**，不是临时改动。本项目**尚未在 EOS R8 上验证关闭或回滚该内部状态的方法**；解锁及后续安装可能导致相机异常、需要维修，或带来保修与数据损失风险。
+>
+> AI 必须在执行任何解锁命令前，把本段完整展示给机主，让机主阅读并明确回复同意；**未获得明确确认必须停止**，不得以“用户之前让我安装”代替本次确认。
+
 > 给 AI 的说明：用户只要把项目网址发给你，你就能按本手册完成安装。请先读本文件与 `install-manifest.json`，严格按步骤执行；任何检查不通过就停止并报告用户，不要猜测、跳过或照搬 R62 的步骤。
 
 - 项目网址：<https://github.com/su180216/magiclantern-eos-r8>
@@ -7,18 +13,21 @@
 - Release API：<https://api.github.com/repos/su180216/magiclantern-eos-r8/releases/tags/v0.1.0>
 - 机器可读清单：<https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/install-manifest.json>
 - 人工说明：<https://github.com/su180216/magiclantern-eos-r8/blob/main/INSTALL.md>
-- 解锁细节：<https://github.com/su180216/magiclantern-eos-r8/blob/main/UNLOCK_DETAILS.md>
+- 解锁风险概览：<https://github.com/su180216/magiclantern-eos-r8/blob/main/UNLOCK_OVERVIEW.md>
+- 第三方来源与致谢：<https://github.com/su180216/magiclantern-eos-r8/blob/main/THIRD_PARTY_NOTICES.md>
 
 ## 0. 硬性规则（AI 必须遵守）
 
 1. **先确认机型与固件**：必须是 Canon EOS R8，机身固件必须是 **1.6.0**。无法确认、或不是 1.6.0（例如 1.5.0）时，立即停止，不下载写卡，不执行解锁。
-2. **只使用本项目的 Release 资产**：只下载本手册列出的 `v0.1.0` 资产，并核对 SHA256。不要从第三方网盘、论坛或不明镜像下载。
-3. **不要自动格式化用户存储卡**：请让用户在相机内格式化一张备用 SD 卡。AI 只负责下载、校验、解压到卡根目录、写启动标记和验证；不要在电脑上自动格式化。
-4. **保护用户数据**：不要删除或改写卡上的 `DCIM/`、`MISC/` 或用户素材。写入前确认目标盘符/设备确实是 SD 卡，绝不能写错到系统盘或移动硬盘。
-5. **物理动作交给用户**：插拔相机/读卡器、相机开机、确认固件版本、按垃圾桶键等需要用户操作时，明确提示用户；用户确认后再继续。
-6. **不要外传敏感数据**：不要上传或外发 ROM dump、机身固件、照片/视频、卡镜像、序列号、个人配置或日志。
-7. **异常即停**：下载校验失败、写卡脚本报错/回读不一致、解锁工具没有打印成功标记、相机不识别设备、开机卡住或黑屏，立即停止并报告，不要反复尝试或改用未知方法。
-8. 本项目没有在 R8 上验证关闭机身内部 Bootflag 的方法；不要执行或编造 `DisableBootDisk` 操作。
+2. **解锁前必须取得机主明确确认（强制）**：在执行第 3 步任何解锁命令前，必须先把本文件顶部的解锁风险警告完整展示给机主，并询问机主是否已阅读、理解并同意承担风险继续。只有机主在风险提示之后**明确回复同意**（例如“我已知晓并同意继续解锁/确认执行”）才可运行解锁工具。此前笼统表示“帮我安装”、未回复、含糊或拒绝，都不算确认；此时必须停止。
+3. **只使用本项目的 Release 资产**：只下载本手册列出的 `v0.1.0` 资产，并核对 SHA256。不要从第三方网盘、论坛或不明镜像下载。
+4. **不要自动格式化用户存储卡**：请让用户在相机内格式化一张备用 SD 卡。AI 只负责下载、校验、解压到卡根目录、写启动标记和验证；不要在电脑上自动格式化。
+5. **保护用户数据**：不要删除或改写卡上的 `DCIM/`、`MISC/` 或用户素材。写入前确认目标盘符/设备确实是 SD 卡，绝不能写错到系统盘或移动硬盘。
+6. **物理动作交给用户**：插拔相机/读卡器、相机开机、确认固件版本、按垃圾桶键等需要用户操作时，明确提示用户；用户确认后再继续。
+7. **不要外传敏感数据**：不要上传或外发 ROM dump、机身固件、照片/视频、卡镜像、序列号、个人配置或日志。
+8. **异常即停**：下载校验失败、写卡脚本报错/回读不一致、解锁工具没有打印成功标记、相机不识别设备、开机卡住或黑屏，立即停止并报告，不要反复尝试或改用未知方法。
+9. **不自行构造解锁命令**：公开文档不含原始解锁负载或内部协议细节；不要猜测、抄写论坛/R62 的地址或参数，也不要尝试关闭 Bootflag。解锁只能使用本工具包提供的已验证工具。
+10. 本项目没有在 R8 上验证关闭机身内部 Bootflag 的方法；不要执行或编造 `DisableBootDisk` 操作。
 
 ## 1. 需要用户准备的硬件
 
@@ -36,15 +45,15 @@
 
 1. 卡侧运行包：  
    <https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip>
-   - 大小：5,888,066 B
-   - SHA256：`90a0e455d981fbbe2df82602057d717181567be165fbf97f67adfddc4f5a6fd2`
+   - 大小：5,851,278 B
+   - SHA256：`39c15bbcb7c0dd741bed86e0c8d34b2ad7bc34f4802ad19d876d71cfc6fc739e`
 2. 准备工具包：  
    <https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip>
-   - 大小：50,175 B
-   - SHA256：`3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
+   - 大小：44,873 B
+   - SHA256：`00d20f62b6bc3b98d6136229244c45a068a572afcb08e3d0828566916f4c8420`
 3. 卡侧文件校验清单：  
    <https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt>
-   - SHA256：`b56a204f93d8296442c5c8f9c624b389b7977da06d454e45121d8a545bfedbc5`
+   - SHA256：`e4495248180ab09cfad299596c442f1f676e52d5192b9eb24b48506c42aba84e`
 
 如果直链失效，可调用 Release API 读取 `assets[].browser_download_url` 和 `assets[].digest`，按文件名选择上述三个文件。
 
@@ -77,35 +86,41 @@ shasum -a 256 magiclantern-r8-1.6.0-v0.1.0.zip R8-ML-Prep-Tools-v0.1.0.zip SHA25
 - `<TOOLS>/tools/macos/edit_card_flags_mac.py`
 - `<TOOLS>/tools/linux/edit_card_flags.py`
 - `<TOOLS>/tools/macos/README-macOS.md`
-- `<TOOLS>/UNLOCK_DETAILS.md`
+- `<TOOLS>/README.md`
 
 不要在卡上直接解压工具包。
 
 ## 3. 一次性开启机身 BootDisk（USB PTP）
 
+> **⚠️ 本步执行前必须获得机主明确确认（再次强调）：**
+> 解锁会持久修改机身内部的 Bootflag / BootDisk 状态（NVRAM）；本项目尚未在 R8 上验证关闭/回滚方法，可能导致相机异常、需要维修，或带来保修与数据损失风险。
+>
+> 在执行任何解锁命令之前，请把本段风险说明完整展示给机主，并等待机主明确回复同意继续；**没有得到机主明确确认时必须停止，不得执行本步骤。**
+
 **先做这一步，再做魔灯卡。** 需要相机处于关机、**不插 SD 卡**、用 USB 连接电脑、然后开机。
 
 ### 3.1 Windows（实机验证，优先）
 
-1. 让用户把相机（不插卡）关机，用 USB 连到 Windows 电脑，然后开机。
-2. 确认设备为 `VID_04A9&PID_330C`（设备管理器或 PowerShell `Get-PnpDevice` 可查）。
-3. 运行：
+1. **先确认机主已阅读风险说明并明确同意继续；未确认立即停止，不要运行下方命令。**
+2. 让用户把相机（不插卡）关机，用 USB 连到 Windows 电脑，然后开机。
+3. 确认设备被识别为 Canon R8（不要仅凭盘符猜测；设备管理器或 PowerShell `Get-PnpDevice` 可查）。
+4. 运行：
 
 ```powershell
 & "<TOOLS>\tools\windows\bootflag16.exe"
 ```
 
-4. 成功输出必须包含：
+5. 成功输出必须包含：
 
 ```text
 RESULT: UNLOCK+EnableBootDisk WORKS on this firmware
 ```
 
-5. 关闭程序，断开 USB，继续第 4 步。若找不到设备、PID 不符、工具报错或没有出现成功标记，**立即停止**。
+6. 关闭程序，断开 USB，继续第 4 步。若找不到设备、机型不符、工具报错或没有出现成功标记，**立即停止**。
 
 ### 3.2 macOS（实验性，未在 Mac + R8 真机验证）
 
-只有用户没有 Windows 电脑或虚拟机时才尝试；失败必须改用 Windows 或 Parallels/VMware（USB 直通）。
+仅在机主已明确确认风险后尝试；只有用户没有 Windows 电脑或虚拟机时才尝试，失败必须改用 Windows 或 Parallels/VMware（USB 直通）。
 
 ```bash
 cd "<TOOLS>"
@@ -125,9 +140,11 @@ RESULT: UNLOCK+EnableBootDisk WORKS on this firmware (macOS/Linux libusb PTP scr
 
 若提示无法占用 USB 接口，按 `tools/macos/README-macOS.md` 退出“照片/图像捕捉”并尝试 `killall ptpcamerad`；仍失败则改用 Windows。**不要用 R62 的脚本、地址或固件签名。**
 
-### 3.3 解锁细节来源
+### 3.3 失败处理
 
-如工具报错或用户追问细节，读取 `UNLOCK_DETAILS.md`。核心流程与字节负载必须与文件第 2 节一致：三包 `0x905C saitamatch`（`gunmafukaya` / `482272` / `1520901`）→ 检查 `0x9052` 出现 → `0x9052 EnableBootDisk` → `0x9051` 收尾。不要手写猜测的负载。
+- 如果工具报错、找不到设备、没有打印成功标记，或机主未明确确认风险：**立即停止**，不要继续写卡，不要反复重试，也不要改用论坛、其他机型或未知来源的命令。
+- 不要把序列号、ROM dump、机身固件或内部日志上传到公开 Issue；需要人工协助时，在 Issue 中只说明相机型号、固件版本和错误现象，并联系维护者。
+- 不要尝试使用 R62 的脚本、地址、固件签名，也不要尝试关闭 Bootflag。
 
 ## 4. 制作魔灯卡
 
@@ -255,6 +272,7 @@ sync
 安装结束时，向用户简要报告：
 
 - 相机型号与固件确认结果（EOS R8 / 1.6.0）。
+- 机主确认情况（是否在执行前已明确阅读风险并同意）。
 - BootDisk 解锁结果（是否出现成功标记）。
 - SD 卡盘符/设备、文件系统、84 个文件校验结果。
 - 卡启动标记写入结果；是否安全弹出。

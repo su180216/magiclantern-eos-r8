@@ -1,0 +1,4 @@
+#!/bin/sh
+printf '<!DOCTYPE html><html><body><pre>\n'
+cat
+printf '\n</pre></body></html>\n'

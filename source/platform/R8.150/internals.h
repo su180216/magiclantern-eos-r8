@@ -1,0 +1,81 @@
+/**
+ * Camera internals for EOS R8 1.4.0
+ */
+
+/** This camera has a DIGIC X chip */
+#define CONFIG_DIGIC_X
+
+/** has inter-core RPC (so far this has always been dependent on SGI, 0xc) */
+#define CONFIG_RPC
+
+/** Cam has MMU (by itself, does nothing, see CONFIG_MMU_REMAP) */
+#define CONFIG_MMU
+
+/** Digic 6 and up does not have bitmap font in ROM, try to load it from card **/
+#define CONFIG_NO_BFNT
+
+/** has LV: enables the PROP_LV_ACTION handler that sets `lv` (without it lv is always 0) **/
+#define CONFIG_LIVEVIEW
+
+/** R8 acutally has dedicated movie mode, this is temporal until we fix is_movie_mode() on R8, needed for mlv_lite */
+#define CONFIG_NO_DEDICATED_MOVIE_MODE
+
+/** state object hooks: LiveView vsync from SensorDriverState (wait_lv_frames etc.),
+ *  see platform/R8.140/include/platform/state-object.h */
+#define CONFIG_STATE_OBJECT_HOOKS
+
+/** disable SRM for now
+ * in current state SRM_AllocateMemoryResourceFor1stJob makes camera crash
+ * even if just one buffer is requested.
+ */
+#define CONFIG_MEMORY_SRM_NOT_WORKING
+
+#define CONFIG_MALLOC_STRUCT_V2
+
+#define CONFIG_TASK_STRUCT_V2_SMP
+#define CONFIG_TASK_ATTR_STRUCT_V5
+
+/** RscMgr pools described by an IBus base (0xb, big): GetMemoryAddressOfMemoryChunk
+ *  is implemented in exmem.c on top of GetIBusAddressOfMemoryChunk + src/ibus.h */
+#define CONFIG_RSCMGR_IBUS
+
+/** shoot_malloc_suite(0) joins the RscMgr pools listed in RSCMGR_POOLS (consts.h) */
+#define CONFIG_RSCMGR_POOLS
+
+/** EDMAC mem2mem via Engine::MemoryToMemoryEsub1, see src/edmac-memcpy-dx.c.
+ *  (CONFIG_EDMAC_MEMCPY would build the DIGIC 4/5 src/edmac-memcpy.c instead) */
+#define CONFIG_EDMAC_MEMCPY_DX
+
+/** exmem_dram3_alloc(): DRAM Ch3 memory (IBus only) from free RscMgr WorkMem areas */
+#define CONFIG_DRAM3_WORKMEM
+
+/** LiveView raw is packed LSB-first (8 px in 7 u16 words), not like the classic
+ *  struct raw_pixblock: see RAW_PB_A..H in src/raw.h */
+#define CONFIG_RAW_LE14
+
+/** MMU remap pool: ROM is remapped in 4 kB pages, so a patch costs 4 kB of RAM,
+ *  not 64. With 64 kB pages Open Gate alone took ~2.1 MB of Canon's
+ *  AllocateMemory pool and was refused when that had 2831 kB free.
+ *  The 64 kB of remap space taken at boot hold the first 16 pages; up to 96 more
+ *  come on demand from the same pool by mmu_reserve_pages_for_patches(), at
+ *  most 16 (68 kB) per AllocateMemory call because the pool fragments.
+ *  32 runtime L2 tables + 1 for the boot page = 33 distinct 1 MB ROM sections
+ *  remappable at once. HEAP_RESERVE is what stays free for Canon; it is an
+ *  estimate: camera crash logs show ~1.3 MB free with 65-77 patches in, and
+ *  asserts at 446-702 kB free. */
+#define CONFIG_MMU_SMALL_PAGES
+#define CONFIG_MMU_REMAP_PAGES            1
+#define CONFIG_MMU_RUNTIME_PAGES          0
+#define CONFIG_MMU_RUNTIME_PAGES_MAX      96
+#define CONFIG_MMU_RUNTIME_L2_TABLES      32
+#define CONFIG_MMU_RUNTIME_PAGES_PER_BLOCK 16
+#define CONFIG_MMU_RUNTIME_HEAP_RESERVE   (768 * 1024)
+#define CONFIG_RESTORE_AFTER_FORMAT       1
+
+/** Take the whole remap space (one 64 kB page + the 0x4900 L1 table + L2 tables
+ *  = ~86 kB) from Canon's AllocateMemory pool at runtime instead of reserving it
+ *  in .bss. On R8 1.5.0 an 86 kB .bss growth alone makes user_mem_len fall below
+ *  MINIMUM_USER_MEM_LEFT (0x80010), and my_create_init_task() then spins in
+ *  `fail: while(1)` - which is exactly the boot hang seen with CONFIG_MMU_REMAP.
+ *  0x1C000 covers 1 boot page, its L2 table and the L1 table with room to spare. */
+#define CONFIG_MMU_RUNTIME_SPACE          0x1C000

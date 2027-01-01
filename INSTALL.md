@@ -1,6 +1,15 @@
 # 安装与更新（Canon EOS R8 固件 1.6.0）
 
-先读 [README.md](README.md) 的风险说明。**仅适用于 Canon EOS R8 + 固件 1.6.0**；1.5.0 或其他机型、其他固件请勿使用。
+> **⚠️ 解锁前必读（请先完整阅读本段）**
+>
+> 第 1 步会利用相机 USB PTP 调试接口，**持久修改机身内部的 Bootflag / BootDisk 状态（写入 NVRAM）**，不是临时改动。
+>
+> - 本项目**尚未在 EOS R8 上验证关闭 Bootflag / 回滚该内部状态的方法**；不要照搬 EOS R6 Mark II 的关闭地址、脚本或固件签名。
+> - 解锁及后续安装可能导致相机异常、需要维修，或带来保修与数据损失风险；请先备份素材，并确认相机是 **EOS R8、固件 1.6.0**。
+> - 只有在机主已完整阅读本风险说明并明确同意承担风险时才可继续；不同意或不确定请立即停止。
+> - 公开文档不提供原始解锁字节负载或内部协议细节；需要人工协助请通过项目 Issue 联系维护者，不要自行猜测或拼凑命令。
+
+**仅适用于 Canon EOS R8 + 固件 1.6.0**；1.5.0 或其他机型、其他固件请勿使用。
 
 > 把项目网址发给 AI 安装：请让 AI 先读取 [AI_INSTALL.md](AI_INSTALL.md) 和 [install-manifest.json](install-manifest.json)，按 AI 安装手册执行；本文件面向人工操作。
 
@@ -17,14 +26,15 @@
 
 ## 第 1 步：一次性开启机身 BootDisk
 
-1. 相机**不插卡**，关机状态下用 USB 连接电脑，然后开机（确保相机被识别为 Canon R8，USB PTP `VID_04A9&PID_330C`）。
-2. 解压 `R8-ML-Prep-Tools-v0.1.0.zip`：
-   - **Windows（实机验证，推荐）**：运行 `tools\windows\bootflag16.exe`。
-   - **macOS（实验性，未在 Mac 真机验证）**：按 `tools/macos/README-macOS.md` 安装 `pyusb`/`libusb-package`，先运行 `python3 tools/macos/bootflag_r8_mac.py --self-test`，再运行 `python3 tools/macos/bootflag_r8_mac.py`。如果报错或无法占用 USB 接口，改用 Windows 电脑或 Parallels/VMware 虚拟机（USB 直通）运行 `bootflag16.exe`。
-3. 看到 `RESULT: UNLOCK+EnableBootDisk WORKS`（Windows 版或 macOS 脚本版）后，关闭程序/脚本并断开 USB。
-4. 若工具提示找不到设备、机型不符或 `0x9052` 未解锁，**停止操作**，不要继续写卡。
+1. 确认机主已阅读本文顶部的风险提示并明确同意继续。
+2. 相机**不插卡**，关机状态下用 USB 连接电脑，然后开机（确保相机被识别为 Canon R8）。
+3. 解压 `R8-ML-Prep-Tools-v0.1.0.zip`：
+   - **Windows（实机验证，推荐）**：运行 `tools\windows\bootflag16.exe`，按工具提示操作。
+   - **macOS（实验性，未在 Mac 真机验证）**：按 `tools/macos/README-macOS.md` 安装依赖并运行实验脚本；如果报错或无法占用 USB 接口，改用 Windows 电脑或 Parallels/VMware 虚拟机（USB 直通）运行 `bootflag16.exe`。
+4. 仅当看到成功标记 `RESULT: UNLOCK+EnableBootDisk WORKS`（Windows 版或 macOS 脚本版）后，关闭程序/脚本并断开 USB。
+5. 若工具提示找不到设备、机型/固件不符、返回错误或没有出现成功标记，**立即停止操作**，不要继续写卡，也不要反复尝试或改用未知方法。
 
-说明：该工具通过 USB PTP 发送 `0x905C saitamatch` 三包解锁，再调用 `0x9052 EnableBootDisk`，在 R8 1.6.0 实机上验证通过；macOS 脚本发送完全相同的负载，但仅做了离线自检。它只负责开启 BootDisk，不会修改固件。**完整字节负载、返回码、校验方式、卡标记偏移及 R62 解锁方式对照见 [UNLOCK_DETAILS.md](UNLOCK_DETAILS.md)。**
+说明：该工具只负责开启机身 BootDisk，不会修改相机固件。解锁风险与持久化说明见上；原始解锁负载和内部协议细节不在公开文档中提供，如工具失败或需要人工协助，请通过项目 Issue 联系维护者。
 
 ## 第 2 步：制作魔灯卡
 
@@ -76,10 +86,10 @@
 
 ## 回滚 / 恢复正常
 
-- 关机、取出魔灯卡，再开机即可正常使用相机。
-- 不建议直接删除带有 `BOOTDISK` 标记卡上的 `AUTOEXEC.BIN`：已开启 Bootflag 的相机遇到带启动标记但没有 `AUTOEXEC.BIN` 的卡可能停在开机阶段。若要彻底去掉启动标记，请用写卡工具清除标记（或重新在相机内格式化该卡）。
-- **相机内格式化会清除 SD 卡 exFAT VBR 上的启动标记**，格式化后需要重新执行第 2 步写标记。
-- 本项目没有在 R8 上验证关闭机身内部 Bootflag 的方式；不要照搬 R62 的 `DisableBootDisk` 地址或脚本。
+- 关机、取出魔灯卡，再开机即可恢复正常原厂使用；**但已经开启的机身内部 Bootflag 仍会保留**。
+- 不建议直接删除带有 `BOOTDISK` 标记卡上的 `AUTOEXEC.BIN`：已开启 Bootflag 的相机遇到带启动标记但没有 `AUTOEXEC.BIN` 的卡可能停在开机阶段。若要清除卡上的启动标记，请用写卡工具恢复备份/清除标记（或重新在相机内格式化该卡）。
+- **相机内格式化会清除 SD 卡上的启动标记**，格式化后需要重新执行第 2 步写标记。
+- **本项目没有在 R8 上验证关闭机身内部 Bootflag 的方式**；不要照搬 R62 的 `DisableBootDisk` 地址、脚本或固件签名。若解锁后相机出现异常且拔卡无法恢复，请停止自行操作并寻求专业维修。
 
 ## 故障排查
 

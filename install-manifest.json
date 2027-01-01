@@ -25,8 +25,8 @@
     "prep_tools": {
       "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip",
       "filename": "R8-ML-Prep-Tools-v0.1.0.zip",
-      "size": 50175,
-      "sha256": "3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0"
+      "size": 44873,
+      "sha256": "00d20f62b6bc3b98d6136229244c45a068a572afcb08e3d0828566916f4c8420"
     },
     "card_checksums": {
       "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt",
@@ -34,14 +34,25 @@
       "sha256": "e4495248180ab09cfad299596c442f1f676e52d5192b9eb24b48506c42aba84e",
       "entries": 84,
       "scope": "card package files only"
+    },
+    "source_code": {
+      "url": "https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0-source.zip",
+      "filename": "magiclantern-r8-1.6.0-v0.1.0-source.zip",
+      "size": 12856527,
+      "sha256": "3845505b940e4de96acbb888ca67305ce69f6e8705254c391c3bc2982e174afd",
+      "repository_path": "source/",
+      "license": "GPL-2.0",
+      "scope": "complete source for v0.1.0 core and all bundled modules"
     }
   },
   "docs": {
     "ai_install": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/AI_INSTALL.md",
     "human_install": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/INSTALL.md",
-    "unlock_details": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/UNLOCK_DETAILS.md",
     "release_notes": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/RELEASE_NOTES_v0.1.0.md",
-    "readme": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/README.md"
+    "readme": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/README.md",
+    "unlock_overview": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/UNLOCK_OVERVIEW.md",
+    "third_party_notices": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/THIRD_PARTY_NOTICES.md",
+    "source_readme": "https://raw.githubusercontent.com/su180216/magiclantern-eos-r8/main/source/README.md"
   },
   "card_root_expected": [
     "AUTOEXEC.BIN",
@@ -106,7 +117,16 @@
     "success_marker": "RESULT: UNLOCK+EnableBootDisk WORKS on this firmware",
     "macos_tool": "tools/macos/bootflag_r8_mac.py",
     "macos_status": "experimental_unverified_on_physical_Mac",
-    "payload_docs": "UNLOCK_DETAILS.md"
+    "persistent": true,
+    "modifies": "NVRAM Bootflag/BootDisk",
+    "disable_bootflag_verified_on_r8": false,
+    "owner_risk_notice_required": true,
+    "owner_explicit_confirmation_required_before_execute": true,
+    "confirmation_must_be_after_risk_notice": true,
+    "prior_install_request_is_not_confirmation": true,
+    "raw_payload_in_public_docs": false,
+    "risk_notice_doc": "INSTALL.md",
+    "overview_doc": "UNLOCK_OVERVIEW.md"
   },
   "card_flags": {
     "required": [
@@ -121,11 +141,24 @@
   },
   "runbook": "AI_INSTALL.md",
   "human_guide": "INSTALL.md",
-  "unlock_details": "UNLOCK_DETAILS.md",
   "safety": {
     "do_not_auto_format_user_card": true,
     "do_not_upload_sensitive_data": true,
-    "stop_on_any_failed_check": true
+    "stop_on_any_failed_check": true,
+    "owner_must_read_unlock_risk_notice": true,
+    "explicit_owner_confirmation_before_unlock": true,
+    "stop_if_confirmation_missing_or_ambiguous": true,
+    "do_not_attempt_disable_bootflag": true,
+    "raw_unlock_payload_in_public_docs": false
   },
-  "startup_lockfile": "disabled"
+  "startup_lockfile": "disabled",
+  "attribution": {
+    "upstream_author": "DangLamTung",
+    "upstream_repo": "https://github.com/DangLamTung/magic-lantern-r8_build150",
+    "license": "GPL-2.0",
+    "notices": "THIRD_PARTY_NOTICES.md",
+    "source_path": "source/"
+  },
+  "unlock_overview": "UNLOCK_OVERVIEW.md",
+  "third_party_notices": "THIRD_PARTY_NOTICES.md"
 }

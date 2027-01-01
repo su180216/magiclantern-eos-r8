@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$1" = "-c" ] && [ "$2" = "%n: %s bytes" ]; then
+  shift 2
+  exec /usr/bin/stat -f "%N: %z bytes" "$@"
+fi
+exec /usr/bin/stat "$@"

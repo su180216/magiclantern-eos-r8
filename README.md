@@ -1,6 +1,8 @@
 # EOS R8 1.6.0 魔灯测试包（v0.1.0）
 
-面向 **Canon EOS R8 固件 1.6.0** 的非官方实验性魔灯卡侧测试包。基于 Magic Lantern 1.6.0 移植树，功能按实机卡上的模块与中文菜单核对编写。
+面向 **Canon EOS R8 固件 1.6.0** 的非官方实验性魔灯卡侧测试包。基于 [DangLamTung/magic-lantern-r8_build150](https://github.com/DangLamTung/magic-lantern-r8_build150) 的 R8 1.5.0 移植代码适配到 1.6.0，并基于 Magic Lantern 构建；功能按实机卡上的模块与中文菜单核对编写。
+
+**完整源码：** v0.1.0 核心与全部随包模块的对应源码见 [`source/`](source/)（构建说明见 [`source/README.md`](source/README.md)），并按 GPL v2 一并提供源码归档 `magiclantern-r8-1.6.0-v0.1.0-source.zip`。完整致谢与涉及模块见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
 > **实验性测试包。** 仅适用于 Canon EOS R8 + 机身固件 **1.6.0**。不要用于 R8 1.5.0、其他固件或其他佳能机型。可能导致相机卡死、报错或 SD 卡数据损坏；请使用备用卡并提前备份素材。本项目与 Canon 无关联，不提供任何担保。
 
@@ -21,10 +23,11 @@ Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v
 
 - [`magiclantern-r8-1.6.0-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0.zip)：卡侧运行包（5,851,278 B，解压到 SD 卡根目录）。  
   SHA256：`39c15bbcb7c0dd741bed86e0c8d34b2ad7bc34f4802ad19d876d71cfc6fc739e`
-- [`R8-ML-Prep-Tools-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip)：Windows 启动解锁工具（实机验证）、macOS 实验解锁/写卡脚本、Windows/Linux 写卡启动标记脚本及源码（50,175 B）。  
-  SHA256：`3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
+- [`R8-ML-Prep-Tools-v0.1.0.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/R8-ML-Prep-Tools-v0.1.0.zip)：Windows 启动解锁工具（实机验证）、macOS 实验解锁/写卡脚本、Windows/Linux 写卡启动标记脚本及源码（44,873 B）。  
+  SHA256：`00d20f62b6bc3b98d6136229244c45a068a572afcb08e3d0828566916f4c8420`
 - [`SHA256SUMS.txt`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/SHA256SUMS.txt)：卡侧运行包内 84 个文件的 SHA256 校验值（不包含本说明文档）。
-- [`UNLOCK_DETAILS.md`](https://github.com/su180216/magiclantern-eos-r8/blob/main/UNLOCK_DETAILS.md)：R8 1.6.0 Bootflag/BootDisk 解锁完整细节（含 R8 三包 `saitamatch` 字节负载、`EnableBootDisk`、卡标记偏移与 R62 对照）。
+- [`UNLOCK_OVERVIEW.md`](https://github.com/su180216/magiclantern-eos-r8/blob/main/UNLOCK_OVERVIEW.md)：解锁与安装的风险概览（公开文档不包含原始解锁负载或内部协议细节）。
+- [`magiclantern-r8-1.6.0-v0.1.0-source.zip`](https://github.com/su180216/magiclantern-eos-r8/releases/download/v0.1.0/magiclantern-r8-1.6.0-v0.1.0-source.zip)：v0.1.0 核心与全部模块的完整对应源码归档（与仓库 `source/` 一致；12,856,527 B，SHA256 `3845505b940e4de96acbb888ca67305ce69f6e8705254c391c3bc2982e174afd`）。
 
 ## 本包包含什么
 
@@ -70,30 +73,29 @@ Release 页面：<https://github.com/su180216/magiclantern-eos-r8/releases/tag/v
 
 ## 安装
 
+> **⚠️ 解锁风险提示：** 首次解锁会通过 USB PTP 调试接口**持久修改机身内部的 Bootflag / BootDisk 状态（写入 NVRAM）**，不是临时改动。本项目**尚未在 R8 上验证关闭或回滚该内部状态的方法**；操作可能导致相机异常、需要维修，或带来保修/数据损失风险。请先备份素材并确认相机为 EOS R8 + 固件 1.6.0；不确认或不愿承担风险请不要继续。公开文档不再提供原始解锁字节负载；需要人工协助请通过 Issue 联系。
+
 完整人工步骤见 [INSTALL.md](INSTALL.md)；AI 执行请读 [AI_INSTALL.md](AI_INSTALL.md)。简要流程：
 
 1. 确认相机为 **EOS R8，固件 1.6.0**（机身菜单查看固件版本）。
-2. 用 USB PTP 工具一次性开启机身 BootDisk/Bootflag：Windows 运行 `tools\windows\bootflag16.exe`；macOS 可尝试实验脚本 `tools/macos/bootflag_r8_mac.py`（未在 Mac 真机验证），失败则用 Windows/虚拟机。
+2. 由机主阅读 [INSTALL.md](INSTALL.md) 顶部风险并明确确认后，用 USB PTP 工具一次性开启机身 BootDisk/Bootflag：Windows 运行 `tools\windows\bootflag16.exe`；macOS 可尝试实验脚本 `tools/macos/bootflag_r8_mac.py`（未在 Mac 真机验证），失败则用 Windows/虚拟机。仅当工具打印成功标记才继续。
 3. 在相机中格式化备用 SD 卡，将 `magiclantern-r8-1.6.0-v0.1.0.zip` 解压到卡根目录，得到 `AUTOEXEC.BIN`、`BEEP71.WAV`、`BEEP72.WAV` 和 `ML/`。
 4. 用写卡启动标记脚本写入 `EOS_DEVELOP` + `BOOTDISK` 标记（exFAT 用 `write_exfat_boot_flags.py`，FAT32 用 `write_boot_flags.py`），安全弹出。
 5. 插卡开机，按相机 **垃圾桶（删除）键** 打开魔灯菜单。
 
 更新时用新版 `AUTOEXEC.BIN` 与 `ML/` 覆盖，保留自己卡上的 `ML/SETTINGS/*.cfg`。从旧版更新请同时覆盖 `ML/R8_160.sym` 与 `ML/MODULES/R8_160.sym`，并删除卡上残留的 `ML/MODULES/LOADING.LCK`。本发行包只带干净的 `.en` 启用标记，不包含个人配置、日志或媒体文件。 本次 RAW 修订请同时覆盖 `ML/MODULES/mlv_lite.mo` 与 `ML/MODULES/zzsort.mo`（或整包覆盖）。
 
-## 从源码构建
+## 完整源码与构建
 
-源码基于 Magic Lantern 1.6.0 移植树，使用 ARM GNU Toolchain 13.3：
+v0.1.0 核心与全部随包模块的完整对应源码在 [`source/`](source/)，并同步为 Release 资产 `magiclantern-r8-1.6.0-v0.1.0-source.zip`。源码基于 DangLamTung 的 R8 1.5.0 移植树与 Magic Lantern 1.6.0 构建系统，使用 ARM GNU Toolchain 13.3。
 
 ```bash
-# 核心
 export ARM_BINPATH=/path/to/arm-none-eabi-13.3/bin
-make -C platform/R8.160 build/autoexec.bin
-
-# 模块（示例：zzsort）
-make -C modules/zzsort
+make -C source/platform/R8.160 build/autoexec.bin   # 核心
+make -C source/modules/zzsort                         # 模块示例
 ```
 
-注意：整树直接 `make` 可能被未使用的旧模块（如 `dual_iso`）阻断；发布包使用逐模块编译产物。核心改动后应重新生成 `R8_160.sym` 并核对所有模块的未定义符号。
+v0.1.0 中 `ogate.mo`、`lvlut.mo`、`mlv_lite.mo` 分别由 `source/modules/ogate_11_pal_20261230/`、`source/modules/lvlut_b1/`、`source/modules/raw_video/mlv_lite/` 编译；其余模块目录与模块名一致。完整目录对应关系、构建依赖与致谢见 [`source/README.md`](source/README.md)。注意整树直接 `make` 可能被未使用的实验模块阻断，发布包使用逐模块编译产物。
 
 ## 文档
 
@@ -101,7 +103,8 @@ make -C modules/zzsort
 - [install-manifest.json](install-manifest.json)：安装信息的机器可读清单。
 - [INSTALL.md](INSTALL.md)：人工安装、更新、回滚与故障排查。
 - [RELEASE_NOTES_v0.1.0.md](RELEASE_NOTES_v0.1.0.md)：v0.1.0 测试包说明。
-- [UNLOCK_DETAILS.md](UNLOCK_DETAILS.md)：Bootflag/BootDisk 解锁完整细节（含 R8 PTP 字节负载与 R62 方式对照）。
+- [UNLOCK_OVERVIEW.md](UNLOCK_OVERVIEW.md)：解锁与安装的风险概览（不含原始解锁负载或内部协议细节）。
+- [source/README.md](source/README.md)：完整源码目录、构建方法与代码来源。
 - [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)：第三方组件与许可说明。
 
 ## 问题反馈
@@ -114,8 +117,9 @@ make -C modules/zzsort
 
 本项目基于 [Magic Lantern](https://magiclantern.fm/)（GPL-2.0）及社区 EOS R 移植研究：
 
+- **[DangLamTung/magic-lantern-r8_build150](https://github.com/DangLamTung/magic-lantern-r8_build150)（作者 DangLamTung）**：本项目以其 R8 1.5.0 移植树为 1.5.0 基线适配到 R8 1.6.0；`fspost`、`mlv_lite`、`ogate`、`audiose`、`ogqpmax`、`lvlut`、`xpan_mmu` 含其代码，`filmlut` 与 `d10_709` 使用其 `cube_conv.h`，核心符号/属性辅助代码及 `R8_160.sym` 中的相关名称也来自该移植树。
 - [simoneluconi/magiclantern-eosr](https://github.com/simoneluconi/magiclantern-eosr)（EOS R6 移植、安装流程与发行方式参考）
 - [WhiteAvocad0/r-mod](https://github.com/WhiteAvocad0/r-mod)（EOS R5 模块与测试文档组织参考）
-- DLT / R6 / R5 / R5 Mark II / R62 / EOS R 等开源魔灯项目的公开研究
+- [WinHGGG/PSV1-Unlock-Flash-Sync](https://github.com/WinHGGG/PSV1-Unlock-Flash-Sync)、[UUhiteCat/R52-Setsuna](https://github.com/UUhiteCat/R52-Setsuna)（USB PTP/WPD 通道与 `0x9052 ExecuteEventProc` / `Peek32` 只读校验参考，详见第三方说明）
 
-代码与二进制按 **GNU GPL v2** 提供，完整条款见 [LICENSE](LICENSE)。Canon、EOS 是 Canon Inc. 的商标；本项目非 Canon 官方项目。
+代码与二进制按 **GNU GPL v2** 提供，完整条款见 [LICENSE](LICENSE)；完整对应源码见 [`source/`](source/) 与 Release 源码归档；第三方组件细节见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。Canon、EOS 是 Canon Inc. 的商标；本项目非 Canon 官方项目。

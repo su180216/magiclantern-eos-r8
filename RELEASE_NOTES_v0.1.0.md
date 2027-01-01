@@ -1,8 +1,16 @@
 # EOS R8 1.6.0 魔灯测试包 v0.1.0
 
-面向 Canon EOS R8 **固件 1.6.0** 的非官方实验性卡侧测试包，基于 Magic Lantern 1.6.0 移植树。功能说明按实机测试卡上的模块二进制与中文菜单核对。
+面向 Canon EOS R8 **固件 1.6.0** 的非官方实验性卡侧测试包，基于 DangLamTung 的 R8 1.5.0 移植树适配到 1.6.0，并使用 Magic Lantern 构建系统。功能说明按实机测试卡上的模块二进制与中文菜单核对。
 
 **实验性 / Pre-release：** 仅在一台 EOS R8 1.6.0 上迭代验证；可能卡死、报错或造成 SD 卡数据损坏，请使用备用卡并备份素材。不要用于 R8 1.5.0 或其他机型/固件。
+
+## 2027-01-02 合规、署名与文档修订
+
+- **补充完整对应源码**：在仓库新增 `source/` 目录并上传 Release 资产 `magiclantern-r8-1.6.0-v0.1.0-source.zip`，包含 v0.1.0 核心与全部随包模块的完整对应源码（GPL-2.0），构建说明见 `source/README.md`。
+- **补充署名与来源**：在 `README.md`、`source/README.md` 与 `THIRD_PARTY_NOTICES.md` 中明确署名 **DangLamTung** 并链接 <https://github.com/DangLamTung/magic-lantern-r8_build150>，列出含其代码/辅助代码的模块与核心；补充 USB PTP/WPD 解锁工具与只读 `Peek32` 校验代码的参考来源（`WinHGGG/PSV1-Unlock-Flash-Sync`、`UUhiteCat/R52-Setsuna`）。
+- **调整解锁文档**：移除公开文档中的完整原始解锁字节负载/内部协议细节，以 `UNLOCK_OVERVIEW.md` 替代 `UNLOCK_DETAILS.md`；重建 `R8-ML-Prep-Tools-v0.1.0.zip`，移除其中的 `UNLOCK_DETAILS.md` 并加入风险提示。
+- **风险与 AI 确认**：`INSTALL.md` 顶部加入醒目风险警告（解锁持久修改机身 NVRAM、R8 关闭/回滚方法未验证）；`AI_INSTALL.md` 要求 AI 在执行解锁前必须完整展示风险并取得机主明确确认，未确认立即停止。
+- 修正 `AI_INSTALL.md` 中旧版卡侧包与校验清单的大小/哈希，使其与当前 Release 资产一致。
 
 ## 2027-01-01 修订（重要）
 
@@ -24,8 +32,8 @@
 - 中文界面资源 `ML/ZH/FONT.BIN`、`ML/ZH/I18N.BIN`。
 - LUT 目录（`ML/LUT/`、`ML/LUT_LOG/` 5 个 Canon CL3 `.cube`、`ML/LUT_PHOTO/` 10 个 Fuji `.cube`）、9 个画面遮幅位图、字体文件、`ML/SOUNDS/MAMBO.WAV` 与录像提示音 `BEEP71.WAV` / `BEEP72.WAV`。
 - 干净的 `ML/SETTINGS/*.en` 模块启用标记；不包含个人 `.cfg`、`MENUS.CFG`、日志或媒体文件。实机测试卡上的调试模块 `fyprobe` 不属于公开发行包。
-- 随附文档：`README.md`、`AI_INSTALL.md`、`install-manifest.json`、`INSTALL.md`、`UNLOCK_DETAILS.md`、`RELEASE_NOTES_v0.1.0.md`、`THIRD_PARTY_NOTICES.md`、`LICENSE`、`SHA256SUMS.txt`。`UNLOCK_DETAILS.md` 含 R8 1.6.0 解锁的完整字节负载、返回码、校验方式与 R62（EOS R6 Mark II）方式对照（仅资料参考，不用于 R8）。
-- 工具包含 Windows 实机验证的 `bootflag16.exe`，以及 macOS 实验脚本 `tools/macos/bootflag_r8_mac.py`、`tools/macos/edit_card_flags_mac.py` 和说明文档。macOS 脚本仅做离线自检，**尚未在 Mac + R8 真机验证**。
+- 随附文档：`README.md`、`AI_INSTALL.md`、`install-manifest.json`、`INSTALL.md`、`UNLOCK_OVERVIEW.md`、`RELEASE_NOTES_v0.1.0.md`、`THIRD_PARTY_NOTICES.md`、`LICENSE`、`SHA256SUMS.txt`、`source/README.md`。公开文档只提供解锁风险概览，不包含原始解锁字节负载或内部协议细节。
+- 工具包含 Windows 实机验证的 `bootflag16.exe`，以及 macOS 实验脚本 `tools/macos/bootflag_r8_mac.py`、`tools/macos/edit_card_flags_mac.py`、工具源码 `tools/source/` 和带风险提示的说明文档（不再包含 `UNLOCK_DETAILS.md`）。macOS 脚本仅做离线自检，**尚未在 Mac + R8 真机验证**。
 
 ## 主要功能
 
@@ -46,7 +54,7 @@
 AI 安装请读仓库 `AI_INSTALL.md`（把项目网址发给 AI 即可）；人工步骤见 `INSTALL.md`：
 
 1. 确认相机为 EOS R8，固件 1.6.0。
-2. 用 `bootflag16.exe`（Windows，实机验证）一次性开启机身 BootDisk；macOS 可尝试实验脚本 `tools/macos/bootflag_r8_mac.py`，失败则改用 Windows 或 Windows 虚拟机（USB 直通）。
+2. 机主阅读 `INSTALL.md` 顶部风险并明确确认后，用 `bootflag16.exe`（Windows，实机验证）一次性开启机身 BootDisk；macOS 可尝试实验脚本 `tools/macos/bootflag_r8_mac.py`，失败则改用 Windows 或 Windows 虚拟机（USB 直通）。解锁会持久修改机身 NVRAM，R8 关闭/回滚方法未验证。
 3. 在相机内格式化备用 SD 卡，将 `magiclantern-r8-1.6.0-v0.1.0.zip` 解压到卡根目录。
 4. 用 `write_exfat_boot_flags.py`（exFAT）或 `write_boot_flags.py`（FAT32）写入 `EOS_DEVELOP` + `BOOTDISK`；Linux 用 `edit_card_flags.py --eos-develop --bootdisk`；macOS 可尝试 `tools/macos/edit_card_flags_mac.py`（实验性）。
 5. 安全弹出后插卡开机，按垃圾桶（删除）键打开魔灯菜单。
@@ -64,8 +72,10 @@ AI 安装请读仓库 `AI_INSTALL.md`（把项目网址发给 AI 即可）；人
 
 - `magiclantern-r8-1.6.0-v0.1.0.zip`（5,851,278 B）  
   `SHA256: 39c15bbcb7c0dd741bed86e0c8d34b2ad7bc34f4802ad19d876d71cfc6fc739e`
-- `R8-ML-Prep-Tools-v0.1.0.zip`（50,175 B）  
-  `SHA256: 3e4db2c4fa9ccd8ee50acb4ba0b2a04924c40c4fc6ea37af472d469f8843afd0`
+- `R8-ML-Prep-Tools-v0.1.0.zip`（44,873 B）  
+  `SHA256: 00d20f62b6bc3b98d6136229244c45a068a572afcb08e3d0828566916f4c8420`
+- `magiclantern-r8-1.6.0-v0.1.0-source.zip`（12,856,527 B）  
+  `SHA256: 3845505b940e4de96acbb888ca67305ce69f6e8705254c391c3bc2982e174afd`
 - `AUTOEXEC.BIN`（353,408 B）  
   `SHA256: b88235fc384b1b5f87b9c8c08b3b2587cbddf97551d93f20bd882490c31a00f3`
 - `ML/R8_160.sym`（`ML/MODULES/R8_160.sym` 同内容）  
@@ -81,4 +91,4 @@ AI 安装请读仓库 `AI_INSTALL.md`（把项目网址发给 AI 即可）；人
 
 ## 许可证与致谢
 
-GPL-2.0。Magic Lantern 上游及 [simoneluconi/magiclantern-eosr](https://github.com/simoneluconi/magiclantern-eosr)、[WhiteAvocad0/r-mod](https://github.com/WhiteAvocad0/r-mod) 等公开研究项目为本移植提供基础与参考。Canon、EOS 是 Canon Inc. 的商标；本项目非 Canon 官方项目，不提供任何担保。
+GPL-2.0。本项目以 **DangLamTung** 的 [magic-lantern-r8_build150](https://github.com/DangLamTung/magic-lantern-r8_build150) R8 1.5.0 移植为基线适配到 1.6.0；`fspost`、`mlv_lite`、`ogate`、`audiose`、`ogqpmax`、`lvlut`、`xpan_mmu` 及使用 `cube_conv.h` 的 `filmlut`、`d10_709` 等含其代码，核心符号与属性辅助也来自该移植树。完整来源、USB PTP/WPD 解锁与 `Peek32` 校验代码来源见 `THIRD_PARTY_NOTICES.md`。Magic Lantern 上游及 [simoneluconi/magiclantern-eosr](https://github.com/simoneluconi/magiclantern-eosr)、[WhiteAvocad0/r-mod](https://github.com/WhiteAvocad0/r-mod) 等公开研究项目为本移植提供基础与参考。Canon、EOS 是 Canon Inc. 的商标；本项目非 Canon 官方项目，不提供任何担保。
